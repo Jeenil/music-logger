@@ -42,7 +42,7 @@ Do these in order before touching any code.
 1. Go to https://developer.spotify.com/dashboard
 2. Log in and click **Create app**
 3. Name it anything (e.g. `music-logger`)
-4. Set the redirect URI to `http://localhost:8888/callback` (used once to get a token)
+4. Set the redirect URI to `http://127.0.0.1:8888/callback` (used once to get a token — `localhost` is banned by Spotify as of April 2025)
 5. Copy and save your **Client ID** and **Client Secret**
 
 ### 2. Spotify Refresh Token (one-time browser flow)
@@ -63,15 +63,15 @@ It opens a browser, asks you to log in to Spotify, then prints your refresh toke
 
 1. Visit this URL in a browser (replace `YOUR_CLIENT_ID`):
    ```
-   https://accounts.spotify.com/authorize?client_id=YOUR_CLIENT_ID&response_type=code&redirect_uri=http://localhost:8888/callback&scope=user-read-currently-playing+user-read-playback-state
+   https://accounts.spotify.com/authorize?client_id=YOUR_CLIENT_ID&response_type=code&redirect_uri=http://127.0.0.1:8888/callback&scope=user-read-currently-playing+user-read-playback-state
    ```
 2. Log in and approve
-3. You'll be redirected to `http://localhost:8888/callback?code=LONG_CODE` - copy the `code` value
+3. You'll be redirected to `http://127.0.0.1:8888/callback?code=LONG_CODE` - copy the `code` value
 4. Exchange it for a refresh token:
    ```bash
    curl -X POST https://accounts.spotify.com/api/token \
      -H "Content-Type: application/x-www-form-urlencoded" \
-     -d "grant_type=authorization_code&code=LONG_CODE&redirect_uri=http://localhost:8888/callback&client_id=YOUR_CLIENT_ID&client_secret=YOUR_CLIENT_SECRET"
+     -d "grant_type=authorization_code&code=LONG_CODE&redirect_uri=http://127.0.0.1:8888/callback&client_id=YOUR_CLIENT_ID&client_secret=YOUR_CLIENT_SECRET"
    ```
 5. Copy `refresh_token` from the JSON response
 
