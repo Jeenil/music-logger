@@ -2,7 +2,7 @@
 
 A TypeScript service that watches your Spotify playback, sends live track notifications to Discord, stores structured logs in Azure Log Analytics, and surfaces everything in a Grafana dashboard via the Azure Monitor data source.
 
-> Built to support multiple music sources — Spotify is the first. Other sources (Last.fm, Apple Music, etc.) can be added as additional pollers alongside the same pipeline.
+> Built to support multiple music sources Spotify is the first. Other sources (Last.fm, Apple Music, etc.) can be added as additional pollers alongside the same pipeline.
 
 ## What it does
 
